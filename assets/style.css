@@ -1,0 +1,419 @@
+/* Yingtao Zhu — personal homepage.
+   Colours are a sunset in one smooth wash: orange and gold, with pink high on
+   the right. Text on the sky is a very dark plum-brown. */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Literata";
+  src: url("fonts/literata-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Literata";
+  src: url("fonts/literata-latin-wght-italic.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --ink: #2A1722;
+  --ink-soft: #675560;
+  --paper: #FFFCF8;
+  --rule: #F4E3D7;
+  --accent: #B4472A;      /* links and venues */
+  --accent-deep: #8A3219;
+  --label: #B35A12;       /* section labels */
+  --dusk: #35172B;        /* text and dots on the sky */
+  --dusk-soft: #45233A;
+
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --text: "Literata", "Iowan Old Style", "Palatino Linotype", Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+  --cjk: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "STSong", "SimSun", serif;
+
+  --gutter: 11rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 1.125rem;
+  line-height: 1.62;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: rgba(180, 71, 42, 0.4);
+}
+a:hover { color: var(--accent-deep); text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+/* ---------- Sky: name, statement and the sample field ---------- */
+
+.sky {
+  color: var(--dusk);
+  /* pink high on the right, fading out before it reaches the text */
+  --pink: radial-gradient(64% 86% at 92% -6%,
+      rgba(176, 74, 136, 0.74) 0%,
+      rgba(203, 112, 138, 0.52) 38%,
+      rgba(215, 132, 128, 0.2) 68%,
+      rgba(215, 132, 128, 0) 100%);
+  /* gold low on the right */
+  --gold: radial-gradient(70% 70% at 100% 104%,
+      rgba(251, 213, 120, 0.95) 0%,
+      rgba(249, 200, 104, 0.55) 42%,
+      rgba(249, 200, 104, 0) 100%);
+  --base: linear-gradient(168deg, #E9774A 0%, #EE8647 30%, #EF8C36 58%, #F2A03A 82%, #F6B950 100%);
+  background: var(--pink), var(--gold), var(--base);
+}
+
+.sky-inner {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 5rem) 1.5rem clamp(2rem, 4vw, 3.25rem);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+}
+
+h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(3rem, 7.2vw, 5.25rem);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  margin: 0 0 1.25rem;
+}
+h1 .zh {
+  display: block;
+  font-family: var(--cjk);
+  font-weight: 400;
+  font-size: 0.4em;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  margin-top: 0.5em;
+  color: var(--dusk);
+}
+
+.role {
+  font-family: var(--display);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--dusk);
+  margin: 0 0 0.3rem;
+  text-wrap: balance;
+}
+.role-detail {
+  font-family: var(--display);
+  font-size: 0.9375rem;
+  font-weight: 450;
+  line-height: 1.45;
+  color: var(--dusk-soft);
+  margin: 0 0 1.5rem;
+  text-wrap: balance;
+}
+/* keep each degree on one line, so a wrap falls at the comma */
+.role-detail span { display: inline-block; }
+
+.lead {
+  font-size: clamp(1.25rem, 2.1vw, 1.5rem);
+  line-height: 1.42;
+  max-width: 24em;
+  margin: 0 0 2rem;
+  text-wrap: balance;
+}
+
+.email {
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 550;
+  color: var(--dusk);
+  margin: 0 0 0.6rem;
+  overflow-wrap: anywhere;
+}
+
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 550;
+}
+.links a {
+  color: var(--dusk);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.24em;
+  text-decoration-color: rgba(53, 23, 43, 0.45);
+}
+.links a:hover { color: var(--dusk); text-decoration-color: var(--dusk); }
+.sky a:focus-visible { outline-color: var(--dusk); }
+
+.field { margin: 0; }
+.field canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+}
+
+.dial {
+  padding: 0.35rem 0.25rem 0;
+  font-family: var(--display);
+}
+.dial figcaption {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--dusk);
+  margin: 0 0 0.85rem;
+}
+.dial-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem 1.75rem;
+  align-items: end;
+}
+.dial label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--dusk);
+}
+
+.dial input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 1.75rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.dial input[type="range"]::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(53, 23, 43, 0.3), var(--dusk));
+}
+.dial input[type="range"]::-moz-range-track {
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(53, 23, 43, 0.3), var(--dusk));
+}
+.dial input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: calc(1.5px - 0.575rem);
+  border: 0;
+  border-radius: 50%;
+  background: var(--dusk);
+  box-shadow: 0 0 0 4px rgba(53, 23, 43, 0.16);
+}
+.dial input[type="range"]::-moz-range-thumb {
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--dusk);
+  box-shadow: 0 0 0 4px rgba(53, 23, 43, 0.16);
+}
+.dial input[type="range"]:focus-visible {
+  outline: 2px solid var(--dusk);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.readout {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+}
+.readout dt {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--dusk-soft);
+  white-space: nowrap;
+}
+.readout dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 650;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.no-js .field { display: none; }
+.no-js .sky-inner { grid-template-columns: minmax(0, 1fr); }
+
+/* ---------- Sections ---------- */
+
+main {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 4.5rem) 1.5rem 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: var(--gutter) minmax(0, 41rem);
+  column-gap: 2.5rem;
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--rule);
+}
+.row:first-child { border-top: 0; padding-top: 0; }
+
+.label h2 {
+  font-family: var(--display);
+  font-size: 1.3125rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--label);
+  margin: 0.12em 0 0;
+}
+.label .portrait {
+  display: block;
+  width: 100%;
+  max-width: 9.5rem;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-top: 1rem;
+}
+
+.col { margin: 0; padding: 0; }
+.col p { margin: 0 0 1em; text-wrap: pretty; }
+.col p:last-child { margin-bottom: 0; }
+
+/* ---------- Papers ---------- */
+
+.papers { list-style: none; }
+.paper + .paper { margin-top: 2.5rem; }
+
+.paper .venue {
+  font-family: var(--display);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--accent);
+  margin: 0 0 0.25rem;
+}
+.paper h3 {
+  font-family: var(--text);
+  font-size: 1.3125rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  margin: 0 0 0.4rem;
+}
+.paper h3 a { color: var(--ink); text-decoration-color: transparent; }
+.paper h3 a:hover { color: var(--accent-deep); text-decoration-color: currentColor; }
+
+.paper .authors {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin: 0 0 0.65rem;
+}
+.paper .authors .me { color: var(--ink); font-weight: 650; }
+.paper .authors .note { white-space: nowrap; font-style: italic; }
+
+.paper .gist { font-size: 1.0625rem; margin: 0 0 0.75rem; }
+
+.paper figure { margin: 1rem 0 0.9rem; }
+.paper figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 0.75rem;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+
+.paper-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  font-family: var(--display);
+  font-size: 0.9375rem;
+  font-weight: 550;
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+}
+footer p {
+  margin: 0;
+  padding-top: 1.5rem;
+  padding-left: calc(var(--gutter) + 2.5rem);
+  border-top: 1px solid var(--rule);
+  font-family: var(--display);
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 54rem) {
+  .sky {
+    --pink: radial-gradient(95% 34% at 100% -4%,
+        rgba(176, 74, 136, 0.62) 0%,
+        rgba(203, 112, 138, 0.42) 40%,
+        rgba(215, 132, 128, 0) 100%);
+  }
+  .sky-inner { grid-template-columns: minmax(0, 1fr); }
+  .lead { max-width: 30em; }
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .label h2 { margin: 0 0 0.9rem; }
+  .label .portrait { margin: 0 0 1.25rem; }
+  footer p { padding-left: 0; }
+}
+
+@media (max-width: 30rem) {
+  body { font-size: 1.0625rem; }
+  .dial-row { grid-template-columns: minmax(0, 1fr); }
+  .readout { gap: 2rem; }
+}
+
+@media print {
+  .sky { background: none; color: var(--ink); }
+  .field { display: none; }
+  .sky-inner { grid-template-columns: minmax(0, 1fr); }
+  h1 .zh, .role, .role-detail { color: var(--ink-soft); }
+  .email, .links a { color: var(--ink); }
+}

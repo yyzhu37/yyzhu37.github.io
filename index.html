@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yingtao Zhu</title>
+  <meta name="description" content="Yingtao Zhu (朱映陶) is an MD-PhD student at Tsinghua University (MD) and the National University of Singapore (PhD), studying how optimising a generative model changes the distribution it produces, and how to control that change.">
+  <link rel="canonical" href="https://yyzhu37.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yyzhu37.github.io/">
+  <meta property="og:title" content="Yingtao Zhu">
+  <meta property="og:description" content="MD-PhD student at Tsinghua University (MD) and the National University of Singapore (PhD). How optimising a generative model changes the distribution it produces, and how to control that change.">
+  <meta name="theme-color" content="#E9774A">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+  <script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+
+<header class="sky">
+  <div class="sky-inner">
+    <div class="intro">
+      <h1>Yingtao Zhu <span class="zh" lang="zh-Hans">朱映陶</span></h1>
+      <p class="role">MD-PhD student at Tsinghua and NUS</p>
+      <p class="role-detail"><span>MD (Doctor of Medicine) at Tsinghua University,</span> <span>PhD at the National University of Singapore</span></p>
+      <p class="lead">I study how optimising a generative model changes the distribution it produces, and how to control that change.</p>
+      <!-- EMAIL: shown as plain text, not a link. -->
+      <p class="email">yingtao@u.nus.edu</p>
+      <ul class="links">
+        <li><a href="https://scholar.google.com/citations?user=-ehbq8MAAAAJ">Google Scholar</a></li>
+        <li><a href="https://openreview.net/profile?id=~Yingtao_Zhu1">OpenReview</a></li>
+        <li><a href="https://www.linkedin.com/in/yingtao-zhu-34773b37a">LinkedIn</a></li>
+      </ul>
+    </div>
+
+    <figure class="field">
+      <canvas id="field" role="img" aria-label="Seven circles of dots on a sunset sky. Each dot is one sample from a generative model and each circle is a mode. As the pressure toward reward rises, the dots leave the fainter circles and gather in the brightest one."></canvas>
+      <div class="dial">
+        <figcaption>Each dot is one sample, and a brighter circle is a mode that earns more reward. Raise the pressure and see which modes stop being delivered.</figcaption>
+        <div class="dial-row">
+          <div class="dial-slider">
+            <label for="pressure">Pressure toward reward</label>
+            <input id="pressure" type="range" min="0" max="1" step="0.005" value="0">
+          </div>
+          <dl class="readout">
+            <div><dt>Mean reward</dt><dd><output id="out-reward" for="pressure">0.51</output></dd></div>
+            <div><dt>Modes delivered</dt><dd><output id="out-modes" for="pressure">7 of 7</output></dd></div>
+          </dl>
+        </div>
+      </div>
+    </figure>
+  </div>
+</header>
+
+<main>
+
+  <section class="row" aria-labelledby="about">
+    <div class="label">
+      <h2 id="about">About</h2>
+      <!-- PHOTO: to change the portrait, replace assets/portrait.jpg (4:5). -->
+      <img class="portrait" src="assets/portrait.jpg" alt="Portrait of Yingtao Zhu" width="320" height="400">
+    </div>
+    <div class="col">
+      <p>I am an MD-PhD student. My MD is at Tsinghua University, and my PhD is at the National University of Singapore, where I am advised by Asst.&nbsp;Prof.&nbsp;<a href="https://medicine.nus.edu.sg/dbmi/faculty/liu-dianbo/">Dianbo Liu</a> and Prof.&nbsp;<a href="https://medicine.nus.edu.sg/researcher/prof-cheng-ching-yu/">Ching-Yu Cheng</a>.</p>
+      <p>My current work is on the diversity of generative models, in both language and images. Optimising a model, whether by fine-tuning on rewards or by selecting its best outputs, tends to make each output better and the range of outputs narrower. Since quality is judged one output at a time, the narrowing goes unnoticed. I study where it comes from and how to control it.</p>
+      <p>I came to machine learning from medicine. I was first drawn to immunology and worked on mycobacteria in the lab, but that experience left me feeling that medicine advances too slowly. I now do machine learning research to speed it up, and the route I see is automated research: AI systems that propose hypotheses and test them. I think what limits these systems today is diversity/creativity, because a model asked for many ideas tends to return the same few. That is why I work on it.</p>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="publications">
+    <div class="label">
+      <h2 id="publications">Publications</h2>
+    </div>
+    <ol class="col papers">
+
+      <li class="paper">
+        <p class="venue">ICLR 2027</p>
+        <h3><a href="https://openreview.net/forum?id=tRFd2WVXRK">From Set Diversity to Output Diversity: Progressive Selection for Inference-Time Alignment</a></h3>
+        <p class="authors"><span class="me">Yingtao Zhu</span>, Ziwen Xie, Dianbo Liu</p>
+        <p class="gist">Sampling several candidates and finishing only the best-scoring previews is known to cost diversity. We show that one candidate, the preview champion, decides most of what a user receives, so a more diverse kept set changes little while the champion stays in it. Letting the selector drop the champion raises output diversity at the same budget and keeps 86% to 96% of the reward gain.</p>
+        <figure>
+          <img src="assets/iclr2027-teaser.png" width="1612" height="481" loading="lazy" alt="Left: six candidates for one prompt are pruned at a preview and one image is delivered. Right: over six repeated requests, reward-only pruning and champion-first diversity deliver almost the same mode every time, while champion-free selection delivers three different modes.">
+        </figure>
+        <ul class="paper-links">
+          <li><a href="https://openreview.net/forum?id=tRFd2WVXRK">Paper on OpenReview</a></li>
+        </ul>
+      </li>
+
+      <li class="paper">
+        <p class="venue">NeurIPS 2026, Evaluations and Datasets Track</p>
+        <h3><a href="https://arxiv.org/abs/2605.17373">FML-bench: A Controlled Study of AI Research Agent Strategies from the Perspective of Search Dynamics</a></h3>
+        <p class="authors">Qiran Zou, Hou Hei Lam, Wenhao Zhao, Tingting Chen, Yiming Tang, Samson Yu, <span class="me">Yingtao Zhu</span>, Srinivas Anumasa, Zufeng Zhang, Tianyi Zhang, Chang Liu, Zhengyao Jiang, Anirudh Goyal, Dianbo Liu</p>
+        <p class="gist">A benchmark that separates an AI research agent's search strategy from its execution infrastructure, with process-level metrics beyond final scores, to find which strategy choices actually drive performance.</p>
+        <ul class="paper-links">
+          <li><a href="https://arxiv.org/abs/2605.17373">arXiv</a></li>
+          <li><a href="https://neurips.cc/virtual/2026/poster/139220">NeurIPS page</a></li>
+          <li><a href="https://github.com/qrzou/FML-bench">Code</a></li>
+        </ul>
+      </li>
+
+      <li class="paper">
+        <p class="venue">npj Artificial Intelligence, 2026</p>
+        <h3><a href="https://doi.org/10.1038/s44387-026-00152-9">Human-like content analysis for generative AI with language-grounded sparse encoders</a></h3>
+        <p class="authors">Yiming Tang, Arash Lagzian, Srinivas Anumasa, Qiran Zou, <span class="me">Yingtao Zhu</span>, Ye Zhang, Trang Nguyen, Yih-Chung Tham, Ehsan Adeli, Ching-Yu Cheng, Yilun Du, Dianbo Liu</p>
+        <p class="gist">Language-Grounded Sparse Encoders (LanSE) decompose images into interpretable visual patterns, each with a natural-language description, for fine-grained evaluation of generated images, including medical images.</p>
+        <ul class="paper-links">
+          <li><a href="https://doi.org/10.1038/s44387-026-00152-9">Journal</a></li>
+          <li><a href="https://arxiv.org/abs/2508.18236">arXiv</a></li>
+        </ul>
+      </li>
+
+      <li class="paper">
+        <p class="venue">Bioinformatics, 2026</p>
+        <h3><a href="https://doi.org/10.1093/bioinformatics/btag506">Cross-dataset annotation harmonization for cell-type hierarchy construction</a></h3>
+        <p class="authors">Tianhong Zhou*, Yixin Chen*, <span class="me">Yingtao Zhu</span>, Jinmeng Jia, Xuegong Zhang, Lei Wei <span class="note">(* equal contribution)</span></p>
+        <p class="gist">A benchmark of three methods that harmonise cell-type annotations across single-cell datasets, and OTHarmonizer, a tool based on partial optimal transport that builds cell-type hierarchies across datasets.</p>
+        <ul class="paper-links">
+          <li><a href="https://doi.org/10.1093/bioinformatics/btag506">Journal</a></li>
+        </ul>
+      </li>
+
+      <li class="paper">
+        <p class="venue">NeurIPS 2025, Datasets and Benchmarks Track</p>
+        <h3><a href="https://arxiv.org/abs/2505.24173">DrVD-Bench: Do Vision-Language Models Reason Like Human Doctors in Medical Image Diagnosis?</a></h3>
+        <p class="authors">Tianhong Zhou*, Yin Xu*, <span class="me">Yingtao Zhu*</span>, Chuxi Xiao, Haiyang Bian, Lei Wei, Xuegong Zhang <span class="note">(* equal contribution)</span></p>
+        <p class="gist">A benchmark for clinical visual reasoning: 7,789 image-question pairs that test whether vision-language models reason like clinicians or imitate surface patterns.</p>
+        <ul class="paper-links">
+          <li><a href="https://arxiv.org/abs/2505.24173">arXiv</a></li>
+          <li><a href="https://neurips.cc/virtual/2025/poster/121523">NeurIPS page</a></li>
+        </ul>
+      </li>
+
+    </ol>
+  </section>
+
+</main>
+
+<footer>
+  <p>Last updated December 2026.</p>
+</footer>
+
+<script src="assets/field.js" defer></script>
+</body>
+</html>
