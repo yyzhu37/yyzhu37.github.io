@@ -124,17 +124,29 @@ h1 .zh {
   margin: 0 0 0.3rem;
   text-wrap: balance;
 }
-.role-detail {
+/* career stage as two dated lines: the year column aligns, the text wraps under itself */
+.stages {
   font-family: var(--display);
   font-size: 0.9375rem;
   font-weight: 450;
   line-height: 1.45;
   color: var(--dusk-soft);
-  margin: 0 0 1.5rem;
-  text-wrap: balance;
+  margin: 0.55rem 0 1.5rem;
 }
-/* keep each degree on one line, so a wrap falls at the comma */
-.role-detail span { display: inline-block; }
+.stages div {
+  display: grid;
+  grid-template-columns: 2.6em minmax(0, 1fr);
+  column-gap: 0.7em;
+}
+.stages div + div { margin-top: 0.2rem; }
+.stages dt {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--dusk);
+}
+.stages dd { margin: 0; text-wrap: balance; }
+/* keep each clause together, so a wrap falls at the comma */
+.stages dd span { display: inline-block; text-wrap: balance; }
 
 .lead {
   font-size: clamp(1.25rem, 2.1vw, 1.5rem);
@@ -414,6 +426,6 @@ footer p {
   .sky { background: none; color: var(--ink); }
   .field { display: none; }
   .sky-inner { grid-template-columns: minmax(0, 1fr); }
-  h1 .zh, .role, .role-detail { color: var(--ink-soft); }
+  h1 .zh, .role, .stages, .stages dt { color: var(--ink-soft); }
   .email, .links a { color: var(--ink); }
 }
